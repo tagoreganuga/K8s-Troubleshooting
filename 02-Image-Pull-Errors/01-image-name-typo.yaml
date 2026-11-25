@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-typo
+  namespace: image-pull-lab
+  labels:
+    app: nginx-typo
+spec:
+  containers:
+    - name: nginx
+      image: ngnix:alpine
+      imagePullPolicy: IfNotPresent

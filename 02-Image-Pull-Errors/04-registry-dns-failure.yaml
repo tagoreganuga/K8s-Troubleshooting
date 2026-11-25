@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: registry-dns-failure
+  namespace: image-pull-lab
+spec:
+  containers:
+    - name: app
+      image: no-such-registry.invalid:5000/team/app:v1
+      imagePullPolicy: Always
