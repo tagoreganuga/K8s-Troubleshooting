@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notifications
+  namespace: crashing-pods-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      test: liveness
+  template:
+    metadata:
+      labels:
+        test: liveness
+    spec:
+      containers:
+        - name: liveness
+          image: rakshithraka/liveness
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 3
+            periodSeconds: 10

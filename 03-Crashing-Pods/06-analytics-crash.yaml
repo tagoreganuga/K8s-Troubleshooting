@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics
+  namespace: crashing-pods-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      test: liveness
+  template:
+    metadata:
+      labels:
+        test: liveness
+    spec:
+      containers:
+        - name: analytics
+          image: rakshithraka/analytics:v1
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 1
+            periodSeconds: 1
