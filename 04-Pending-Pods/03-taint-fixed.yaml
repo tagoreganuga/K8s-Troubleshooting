@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-toleration
+  namespace: pending-pods-lab
+  labels:
+    app: no-toleration
+spec:
+  tolerations:
+    - key: "env"
+      operator: "Equal"
+      value: "test"
+      effect: "NoSchedule"
+  containers:
+    - name: app
+      image: nginx:alpine

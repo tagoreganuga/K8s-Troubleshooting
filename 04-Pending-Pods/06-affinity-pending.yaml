@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: affinity-mismatch
+  namespace: pending-pods-lab
+  labels:
+    app: affinity-mismatch
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: zone
+                operator: In
+                values:
+                  - us-east-1a
+  containers:
+    - name: app
+      image: nginx:alpine
