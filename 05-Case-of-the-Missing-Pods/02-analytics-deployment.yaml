@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics
+  namespace: missing-pods-lab
+  labels:
+    app: analytics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-dashboard
+  template:
+    metadata:
+      labels:
+        app: web-dashboard
+    spec:
+      serviceAccountName: analytics-service-account
+      containers:
+        - name: web-dashboard
+          image: kodekloud/webapp-color:latest
+          imagePullPolicy: Always
