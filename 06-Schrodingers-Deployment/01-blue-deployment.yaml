@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue
+  namespace: schrodingers-lab
+  labels:
+    app: blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: blue
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: blue
+        version: v1
+    spec:
+      containers:
+        - name: web
+          image: kodekloud/webapp-color:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_COLOR
+              value: blue
