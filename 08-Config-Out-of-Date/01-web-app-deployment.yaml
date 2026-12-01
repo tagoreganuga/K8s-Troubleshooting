@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  namespace: config-lab
+  labels:
+    app: node-env-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-env-app
+  template:
+    metadata:
+      labels:
+        app: node-env-app
+    spec:
+      containers:
+        - name: web-app
+          image: config-lab/env-app:v1
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: web-message
+          ports:
+            - containerPort: 3000

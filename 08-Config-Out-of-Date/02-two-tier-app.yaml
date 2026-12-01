@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: two-tier-app
+  namespace: config-lab
+  labels:
+    app: two-tier-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: two-tier-app
+  template:
+    metadata:
+      labels:
+        app: two-tier-app
+    spec:
+      containers:
+        - name: web-app
+          image: config-lab/env-app:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MESSAGE
+              value: "two-tier-app"
+            - name: MYSQL_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: MYSQL_HOST
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - nc -z "$MYSQL_HOST" 3306
+            periodSeconds: 10
+            failureThreshold: 3
+          ports:
+            - containerPort: 3000
