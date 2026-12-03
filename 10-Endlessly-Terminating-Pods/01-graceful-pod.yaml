@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: graceful
+  namespace: terminating-lab
+  labels:
+    app: graceful
+spec:
+  terminationGracePeriodSeconds: 20
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "trap 'echo caught SIGTERM; exit 0' TERM; while true; do sleep 1; done"]
