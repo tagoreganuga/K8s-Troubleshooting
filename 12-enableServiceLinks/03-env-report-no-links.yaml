@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-report-clean
+  namespace: app-staging
+  labels:
+    app: env-report-clean
+spec:
+  enableServiceLinks: false
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo \"env var count: $(printenv | wc -l)\" && sleep 3600"]

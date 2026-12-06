@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: logging
+  namespace: app-dev
+spec:
+  selector:
+    app: nonexistent
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payments
+  namespace: app-dev
+spec:
+  selector:
+    app: nonexistent
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-management
+  namespace: app-dev
+spec:
+  selector:
+    app: nonexistent
+  ports:
+    - name: http
+      port: 8088
+      targetPort: 8080
