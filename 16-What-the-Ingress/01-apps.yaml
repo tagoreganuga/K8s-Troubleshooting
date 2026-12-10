@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kanye
+  namespace: ingress-lab
+  labels: {app: kanye}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: kanye}}
+  template:
+    metadata: {labels: {app: kanye}}
+    spec:
+      containers:
+        - name: web
+          image: ingress-lab/quote-app:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MESSAGE
+              value: "Life is the ultimate gift"
+          ports: [{containerPort: 3000}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kanye-service
+  namespace: ingress-lab
+spec:
+  selector: {app: kanye}
+  ports: [{port: 80, targetPort: 3000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: techy
+  namespace: ingress-lab
+  labels: {app: techy}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: techy}}
+  template:
+    metadata: {labels: {app: techy}}
+    spec:
+      containers:
+        - name: web
+          image: ingress-lab/quote-app:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MESSAGE
+              value: "All you have to do is hash the capacity adapter"
+          ports: [{containerPort: 3000}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: techy-service
+  namespace: ingress-lab
+spec:
+  selector: {app: techy}
+  ports: [{port: 80, targetPort: 3000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: useless
+  namespace: ingress-lab
+  labels: {app: useless}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: useless}}
+  template:
+    metadata: {labels: {app: useless}}
+    spec:
+      containers:
+        - name: web
+          image: ingress-lab/quote-app:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MESSAGE
+              value: "Obsession is the most popular boat name."
+          ports: [{containerPort: 3000}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: useless-service
+  namespace: ingress-lab
+spec:
+  selector: {app: useless}
+  ports: [{port: 80, targetPort: 3000}]
