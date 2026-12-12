@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: logs-generator
+  namespace: dev
+  labels:
+    app: generator
+spec:
+  containers:
+    - name: generator
+      image: busybox:1.36
+      command: ["sh", "-c", "i=0; while true; do echo \"$i GET /api/v1/namespaces/default/pods/x$i 200\"; i=$((i+1)); sleep 1; done"]
